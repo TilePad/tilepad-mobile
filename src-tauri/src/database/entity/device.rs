@@ -288,7 +288,7 @@ mod test {
 
         // Prep an ordered copy of the results
         let mut ordered_data = devices_data.to_vec();
-        ordered_data.sort_by(|a, b| a.3.cmp(&b.3));
+        ordered_data.sort_by_key(|a| a.3);
 
         let db = mock_database().await;
 

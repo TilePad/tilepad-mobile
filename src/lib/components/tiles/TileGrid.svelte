@@ -73,7 +73,7 @@
     style="transform: translateX({left}px); width: {width}px; height: {height}px;"
   >
     {#each items as item (item.id)}
-      {@const tile = item.tile}
+      {const tile = $derived(item.tile)}
       {#if tile !== undefined}
         <FilledTile {tile} {tileSize} {gap} onClick={() => onClickTile(tile)} />
       {:else}
