@@ -21,7 +21,9 @@ jobs:
 
       # Setup Android SDK (For building android app)
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools"
 
       # Install Android NDK (Required to build native deps)
       - name: Install NDK
