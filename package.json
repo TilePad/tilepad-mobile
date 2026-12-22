@@ -10,8 +10,8 @@
     "check": "svelte-check --tsconfig ./tsconfig.app.json",
     "check:watch": "svelte-check --tsconfig ./tsconfig.app.json --watch",
     "tauri": "tauri",
-    "format": "prettier --write .",
-    "lint": "prettier --check . && eslint .",
+    "format": "prettier --write src",
+    "lint": "prettier --check src && eslint src",
     "lint:fix": "eslint src --fix",
     "make:licenses": "node scripts/generate-licenses.mjs"
   },
