@@ -41,7 +41,7 @@
     "@iconify-json/twemoji": "1.2.5",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@tanstack/eslint-plugin-query": "5.108.9",
-    "@tauri-apps/cli": "2.10.0",
+    "@tauri-apps/cli": "2.13.1",
     "@tsconfig/svelte": "^5.0.9",
     "eruda": "^3.4.3",
     "eslint": "10.17.0",
