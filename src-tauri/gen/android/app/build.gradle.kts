@@ -15,16 +15,16 @@ val tauriProperties = Properties().apply {
 }
 
 android {
-    compileSdk = 34
+    compileSdk = 37
     namespace = "com.jacobtread.tilepad.mobile"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
         applicationId = "com.jacobtread.tilepad.mobile"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 37
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
-    }
+    } 
 
     signingConfigs {
         create("release") {
