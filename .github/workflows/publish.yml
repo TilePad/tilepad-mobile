@@ -21,15 +21,24 @@ jobs:
 
       # Setup Android SDK (For building android app)
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-
-      # Install Android NDK and other required platform sdks (Required to build native deps)
-      - name: Install NDK
         run: |
-          sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.0.11902837"
-          if [ ! -e "$ANDROID_HOME/platforms/android-37" ] && [ -d "$ANDROID_HOME/platforms/android-37.0" ]; then
-              ln -s "$ANDROID_HOME/platforms/android-37.0" "$ANDROID_HOME/platforms/android-37"
+          set -e
+          ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_HOME
+          mkdir -p "$ANDROID_HOME"
+          SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)
+          if [ -z "$SDKMANAGER" ]; then
+            echo "Preinstalled sdkmanager not found - installing pinned cmdline-tools"
+            curl -fsSL -o /tmp/cmdline-tools.zip \
+              https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            unzip -q /tmp/cmdline-tools.zip -d "$ANDROID_HOME/cmdline-tools-tmp"
+            mkdir -p "$ANDROID_HOME/cmdline-tools"
+            mv "$ANDROID_HOME/cmdline-tools-tmp/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           fi
+          echo "Using sdkmanager at $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0" "ndk;27.0.11902837"
 
       # Setup the signing settings
       - name: setup Android signing
